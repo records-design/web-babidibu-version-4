@@ -1971,3 +1971,23 @@ section { position: relative; overflow: visible; }
   filter: hue-rotate(160deg) saturate(1.4);
   animation: bbtvNote 3.6s ease-in-out infinite 1s;
 }
+
+/* ── Sub-acordeones de temporada dentro de Trillizas ── */
+.lanz-acc-grid-wrap--seasons { padding: 0 24px 24px; display: flex; flex-direction: column; gap: 12px; }
+.lanz-season-acc { background: #F4F5F7; border-radius: 12px; overflow: hidden; }
+.lanz-season-btn {
+  width: 100%; display: flex; align-items: center; gap: 10px;
+  padding: 14px 18px; background: none; border: none; cursor: pointer;
+  font-family: inherit; text-align: left;
+}
+.lanz-season-label { font-size: 15px; font-weight: 800; color: var(--negro); }
+.lanz-season-sub { font-size: 11px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--gris); margin-left: 4px; flex: 1; }
+.lanz-season-arrow { color: var(--negro); transition: transform 0.3s ease; display: flex; }
+.lanz-season-acc.is-open .lanz-season-arrow { transform: rotate(180deg); }
+.lanz-season-body { max-height: 0; overflow: hidden; transition: max-height 0.45s cubic-bezier(0.4,0,0.2,1); }
+.lanz-season-acc.is-open .lanz-season-body { max-height: 4000px; }
+.lanz-season-body .lanz-grid { padding: 4px 16px 20px; }
+@media (max-width: 600px) {
+  .lanz-acc-grid-wrap--seasons { padding: 0 12px 16px; }
+  .lanz-season-body .lanz-grid { padding: 4px 8px 16px; }
+}
