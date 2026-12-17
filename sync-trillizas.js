@@ -93,19 +93,8 @@ ${cards}
             </div>\n`;
 });
 
-// Fila final: promo + álbum dentro de un lanz-grid
+// Fila final: álbum dentro de un lanz-grid
 const extrasGrid = `            <div class="lanz-grid" style="padding:4px 16px 20px;">
-              <div class="lanz-item lanz-item--promo">
-                <a class="lanz-promo-cover" href="https://linktw.in/Dnofjd" target="_blank" rel="noopener" aria-label="Suscribite al canal de Babidibu TV">
-                  <img src="imagenes-babidibu-records/proximos_episodios.png" alt="Nuevos episodios" loading="lazy">
-                  <div class="lanz-promo-overlay">
-                    <span class="lanz-promo-title">NUEVOS<br>EPISODIOS</span>
-                    <span class="lanz-promo-sub">CADA SEMANA EN EL CANAL DE</span>
-                    <img src="imagenes-babidibu-records/Logo BABIDIBU TV.png" class="lanz-promo-tv-logo" alt="Babidibu TV">
-                    <span class="lanz-promo-btn">SUSCRIBITE AL CANAL</span>
-                  </div>
-                </a>
-              </div>
               <div class="lanz-item">
                 <a class="lanz-video-wrap lanz-album-wrap" href="https://ffm.to/libromagico1" target="_blank" rel="noopener" aria-label="Escuchar álbum Volumen 1">
                   <img src="imagenes-babidibu-records/arte d tapa ok.png" alt="Las Trillizas de Oro y el Libro Mágico — Volumen 1" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;">
