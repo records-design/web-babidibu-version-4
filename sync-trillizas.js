@@ -93,9 +93,9 @@ ${cards}
             </div>\n`;
 });
 
-// Fila final: álbum dentro de un lanz-grid
-const extrasGrid = `            <div class="lanz-grid" style="padding:4px 16px 20px;">
-              <div class="lanz-item">
+// Fila final: álbum centrado
+const extrasGrid = `            <div style="padding:4px 16px 20px; display:flex; justify-content:center;">
+              <div class="lanz-item" style="width:320px; max-width:100%;">
                 <a class="lanz-video-wrap lanz-album-wrap" href="https://ffm.to/libromagico1" target="_blank" rel="noopener" aria-label="Escuchar álbum Volumen 1">
                   <img src="imagenes-babidibu-records/arte d tapa ok.png" alt="Las Trillizas de Oro y el Libro Mágico — Volumen 1" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;">
                   <div class="lanz-album-overlay">
