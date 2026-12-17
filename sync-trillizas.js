@@ -1,7 +1,5 @@
 #!/usr/bin/env node
-// sync-trillizas.js
-// Lee los episodios de landing_trillizas y actualiza la sección de Trillizas
-// en la web de Babidibu Records con un sub-acordeón por temporada.
+// sync-trillizas.js — actualiza la sección Trillizas en Babidibu Records
 // Uso: node sync-trillizas.js
 
 const fs = require('fs');
@@ -10,6 +8,10 @@ const path = require('path');
 const LANDING = path.join(__dirname, '../../landing_trillizas/index.html');
 const BABIDIBU = path.join(__dirname, 'index.html');
 const CSS     = path.join(__dirname, 'style.css');
+
+// Marcadores que delimitan exactamente la zona que el script maneja
+const MARKER_START = '<!-- TRILLIZAS-SYNC-START -->';
+const MARKER_END   = '<!-- TRILLIZAS-SYNC-END -->';
 
 // ── 1. Extraer episodios de la landing ─────────────────────────────────────
 const landingHtml = fs.readFileSync(LANDING, 'utf8');
@@ -22,7 +24,7 @@ catch(e) { console.error('Error al parsear episodes:', e.message); process.exit(
 
 console.log(`✓ ${episodes.length} episodios encontrados en la landing.`);
 
-// ── 2. Colores para los títulos (ciclan por orden dentro de cada temporada) ─
+// ── 2. Colores para los títulos ────────────────────────────────────────────
 const COLORS = ['--verde', '--naranja', '--coral', '--turquesa', '--amarillo'];
 
 // ── 3. Ícono SVG de YouTube ────────────────────────────────────────────────
@@ -54,7 +56,7 @@ function makeCard(ep, colorIndex) {
                 </div>`;
 }
 
-// ── 5. Agrupar por temporada y generar sub-acordeones ─────────────────────
+// ── 5. Agrupar por temporada ───────────────────────────────────────────────
 const seasons = {};
 episodes.forEach(ep => {
   const s = ep.season || 1;
@@ -65,10 +67,11 @@ episodes.forEach(ep => {
 const seasonNums = Object.keys(seasons).map(Number).sort((a,b) => a - b);
 const maxSeason = Math.max(...seasonNums);
 
+// ── 6. Generar bloque HTML completo entre los marcadores ──────────────────
 let subAccordions = '';
 seasonNums.forEach(sNum => {
   const eps = seasons[sNum];
-  const isLatest = sNum === maxSeason;
+  const isOpen = sNum === maxSeason; // la temporada más nueva abierta por defecto
   const epCount = eps.filter(e => !e.special).length;
   const specialCount = eps.filter(e => e.special).length;
   let subtitle = `${epCount} episodio${epCount !== 1 ? 's' : ''}`;
@@ -76,8 +79,8 @@ seasonNums.forEach(sNum => {
 
   const cards = eps.map((ep, i) => makeCard(ep, i)).join('\n');
 
-  subAccordions += `            <div class="lanz-season-acc${isLatest ? ' is-open' : ''}">
-              <button class="lanz-season-btn" aria-expanded="${isLatest}">
+  subAccordions += `            <div class="lanz-season-acc${isOpen ? ' is-open' : ''}">
+              <button class="lanz-season-btn" aria-expanded="${isOpen}">
                 <span class="lanz-season-label">Temporada ${sNum}</span>
                 <span class="lanz-season-sub">${subtitle}</span>
                 <span class="lanz-season-arrow"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
@@ -90,31 +93,53 @@ ${cards}
             </div>\n`;
 });
 
-// ── 6. Actualizar index.html ───────────────────────────────────────────────
+// Fila final: promo + álbum dentro de un lanz-grid
+const extrasGrid = `            <div class="lanz-grid" style="padding:4px 16px 20px;">
+              <div class="lanz-item lanz-item--promo">
+                <a class="lanz-promo-cover" href="https://linktw.in/Dnofjd" target="_blank" rel="noopener" aria-label="Suscribite al canal de Babidibu TV">
+                  <img src="imagenes-babidibu-records/proximos_episodios.png" alt="Nuevos episodios" loading="lazy">
+                  <div class="lanz-promo-overlay">
+                    <span class="lanz-promo-title">NUEVOS<br>EPISODIOS</span>
+                    <span class="lanz-promo-sub">CADA SEMANA EN EL CANAL DE</span>
+                    <img src="imagenes-babidibu-records/Logo BABIDIBU TV.png" class="lanz-promo-tv-logo" alt="Babidibu TV">
+                    <span class="lanz-promo-btn">SUSCRIBITE AL CANAL</span>
+                  </div>
+                </a>
+              </div>
+              <div class="lanz-item">
+                <a class="lanz-video-wrap lanz-album-wrap" href="https://ffm.to/libromagico1" target="_blank" rel="noopener" aria-label="Escuchar álbum Volumen 1">
+                  <img src="imagenes-babidibu-records/arte d tapa ok.png" alt="Las Trillizas de Oro y el Libro Mágico — Volumen 1" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;">
+                  <div class="lanz-album-overlay">
+                    <span class="lanz-album-btn-overlay">▶ Escuchar álbum</span>
+                  </div>
+                </a>
+                <div class="lanz-meta lanz-meta--album">
+                  <span class="lanz-artist">Las Trillizas de Oro y el Libro Mágico</span>
+                  <p class="lanz-name">Volumen 1</p>
+                  <a href="https://ffm.to/libromagico1" target="_blank" rel="noopener" class="lanz-album-btn">Escuchar álbum</a>
+                </div>
+              </div>
+            </div>`;
+
+const newBlock = `          <div class="lanz-acc-grid-wrap lanz-acc-grid-wrap--seasons">
+${subAccordions}${extrasGrid}
+          </div>`;
+
+// ── 7. Actualizar index.html usando los marcadores ────────────────────────
 let html = fs.readFileSync(BABIDIBU, 'utf8');
 
-// Reemplazar todo el contenido del grid-wrap (entre la apertura y la promo/album card)
-const GRID_WRAP_OPEN = /<div class="lanz-acc-grid-wrap">/;
-const PROMO_CARD = /\s*<div class="lanz-item lanz-item--promo">/;
-const ALBUM_CARD = /\s*<div class="lanz-item">\s*<a class="lanz-video-wrap lanz-album-wrap"/;
+const startIdx = html.indexOf(MARKER_START);
+const endIdx   = html.indexOf(MARKER_END);
 
-const wrapMatch = html.match(GRID_WRAP_OPEN);
-if (!wrapMatch) { console.error('No encontré lanz-acc-grid-wrap.'); process.exit(1); }
-const wrapStart = html.indexOf(wrapMatch[0]);
+if (startIdx === -1 || endIdx === -1) {
+  console.error(`No encontré los marcadores ${MARKER_START} / ${MARKER_END} en index.html.`);
+  console.error('Asegurate de que el index.html tenga esos comentarios alrededor de la sección de Trillizas.');
+  process.exit(1);
+}
 
-// Encontrar el cierre del grid-wrap (</div> antes de promo o album)
-const promoIdx = html.search(PROMO_CARD);
-const albumIdx = html.search(ALBUM_CARD);
-const endIdx = (promoIdx !== -1 && (albumIdx === -1 || promoIdx < albumIdx)) ? promoIdx : albumIdx;
-if (endIdx === -1) { console.error('No encontré la promo card ni la album card.'); process.exit(1); }
+html = html.slice(0, startIdx + MARKER_START.length) + '\n' + newBlock + '\n        ' + html.slice(endIdx);
 
-// Nuevo bloque: grid-wrap con sub-acordeones, sin el lanz-grid wrapper externo
-const newGridWrap = `<div class="lanz-acc-grid-wrap lanz-acc-grid-wrap--seasons">
-${subAccordions}          </div>`;
-
-html = html.slice(0, wrapStart) + newGridWrap + '\n' + html.slice(endIdx);
-
-// ── 7. Actualizar el contador del header del acordeón ─────────────────────
+// ── 8. Actualizar el contador del header del acordeón ─────────────────────
 const totalEps = episodes.filter(e => !e.special).length;
 const totalSeasons = maxSeason;
 const seasonLabel = totalSeasons > 1
@@ -125,10 +150,10 @@ html = html.replace(/\d+ temporadas? · \d+ episodios/, seasonLabel);
 html = html.replace(/Temporada 1 · \d+ episodios/, seasonLabel);
 
 fs.writeFileSync(BABIDIBU, html, 'utf8');
+console.log(`✓ index.html actualizado: ${totalSeasons} temporadas, ${episodes.length} episodios.`);
 
-// ── 8. Agregar CSS para sub-acordeones si no existe ───────────────────────
+// ── 9. Agregar CSS si no existe ────────────────────────────────────────────
 let css = fs.readFileSync(CSS, 'utf8');
-
 if (!css.includes('.lanz-season-acc')) {
   css += `
 /* ── Sub-acordeones de temporada dentro de Trillizas ── */
@@ -153,16 +178,12 @@ if (!css.includes('.lanz-season-acc')) {
 `;
   fs.writeFileSync(CSS, css, 'utf8');
   console.log('✓ style.css actualizado con CSS de sub-acordeones.');
-} else {
-  console.log('✓ style.css ya tiene el CSS de sub-acordeones.');
 }
 
-// ── 9. Agregar JS para los sub-acordeones si no existe ────────────────────
+// ── 10. Agregar JS si no existe ────────────────────────────────────────────
 if (!html.includes('lanz-season-btn')) {
-  // Insertar antes del </body>
   const jsSnippet = `
   <script>
-  // Sub-acordeones de temporada
   document.querySelectorAll('.lanz-season-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const acc = btn.closest('.lanz-season-acc');
@@ -177,9 +198,7 @@ if (!html.includes('lanz-season-btn')) {
   console.log('✓ JS de sub-acordeones agregado.');
 }
 
-console.log(`✓ index.html actualizado: ${totalSeasons} temporadas, ${episodes.length} episodios.`);
 console.log(`✓ Contador: "${seasonLabel}"`);
-console.log('');
-console.log('Próximos pasos:');
+console.log('\nPróximos pasos:');
 console.log('  1. Revisá el resultado en el browser');
 console.log('  2. Subí index.html y style.css a FileZilla');
