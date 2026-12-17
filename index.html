@@ -1327,7 +1327,8 @@ document.getElementById('bbtvBackdrop')?.addEventListener('click', closeBbtvModa
 <script src="content-loader.js"></script>
 <script>
 document.querySelectorAll('.lanz-season-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
     const acc = btn.closest('.lanz-season-acc');
     acc.classList.toggle('is-open');
     btn.setAttribute('aria-expanded', acc.classList.contains('is-open'));
