@@ -32,7 +32,7 @@ const YT_SVG = `<svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.52 
 
 // ── 4. Generar HTML de cada card ───────────────────────────────────────────
 function makeCard(ep, colorIndex) {
-  const thumb = 'imagenes-babidibu-records/' + path.basename(ep.thumbnail);
+  const thumb = 'imagenes-babidibu-records/imagenes/' + path.basename(ep.thumbnail);
   const isSpecial = !!ep.special;
   const seasonNum = ep.season || 1;
   const artistLabel = isSpecial ? `Temporada ${seasonNum} · Especial` : `Temporada ${seasonNum}`;
