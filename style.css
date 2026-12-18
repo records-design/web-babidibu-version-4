@@ -2022,6 +2022,11 @@ section { position: relative; overflow: visible; }
 .lanz-song-row-info .lanz-name { margin: 0 0 3px; font-size: 0.9rem; }
 .lanz-song-row-cta { font-size: 0.65rem; font-weight: 800; letter-spacing: 0.06em; color: var(--verde); text-transform: uppercase; }
 .lanz-album-row-thumb { flex: 0 0 100px !important; width: 100px !important; height: 100px !important; }
+.lanz-tracklist { display: flex; flex-direction: column; gap: 2px; margin-top: 10px; }
+.lanz-track-row { display: flex; align-items: center; gap: 10px; padding: 5px 8px; border-radius: 8px; text-decoration: none; color: var(--negro); transition: background 0.2s; }
+.lanz-track-row:hover { background: #f4f5f7; }
+.lanz-track-num { font-size: 0.72rem; font-weight: 700; color: var(--gris); width: 16px; text-align: right; flex-shrink: 0; }
+.lanz-track-name { font-size: 0.85rem; font-weight: 600; }
 
 @media (min-width: 600px) {
   .lanz-music-cards { flex-direction: row; align-items: stretch; }
