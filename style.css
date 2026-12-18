@@ -2021,6 +2021,7 @@ section { position: relative; overflow: visible; }
 .lanz-song-row-info { flex: 1; min-width: 0; }
 .lanz-song-row-info .lanz-name { margin: 0 0 3px; font-size: 0.9rem; }
 .lanz-song-row-cta { font-size: 0.65rem; font-weight: 800; letter-spacing: 0.06em; color: var(--verde); text-transform: uppercase; }
+.lanz-album-row-thumb { flex: 0 0 100px !important; width: 100px !important; height: 100px !important; }
 
 @media (min-width: 600px) {
   .lanz-music-cards { flex-direction: row; align-items: stretch; }
