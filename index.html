@@ -37,7 +37,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=23">
+  <link rel="stylesheet" href="style.css?v=24">
 </head>
 <body>
 
@@ -491,12 +491,13 @@
               </div>
             </div>
             <div style="padding:16px 16px 12px;">
-              <button class="lanz-acc-music-btn" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')" aria-expanded="false">
+              <div class="lanz-season-acc">
+              <button class="lanz-acc-music-btn" onclick="this.closest('.lanz-season-acc').classList.toggle('is-open')" aria-expanded="false">
                 <span>🎵 Música: Las Trillizas de Oro y el Libro Mágico</span>
                 <span class="lanz-acc-music-arrow"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
               </button>
-              <div class="lanz-acc-music-body">
-              <div class="lanz-music-cards">
+              <div class="lanz-season-body lanz-acc-music-body">
+              <div class="lanz-music-cards" style="padding:0 16px 16px;">
                 <!-- Card álbum -->
                 <div class="lanz-music-card">
                   <p class="lanz-music-card-label">Álbum</p>
@@ -542,6 +543,7 @@
                 </div>
               </div>
               </div><!-- /lanz-acc-music-body -->
+              </div><!-- /lanz-season-acc -->
             </div>
           </div>
         <!-- TRILLIZAS-SYNC-END -->
