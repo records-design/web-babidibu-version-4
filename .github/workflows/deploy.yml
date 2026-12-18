@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Deploy por FTP
+      - name: Deploy archivos principales a raíz
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -24,3 +24,13 @@ jobs:
             **/.git*/**
             **/node_modules/**
             imagenes-babidibu-records/**
+
+      - name: Deploy carpeta de imágenes
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./imagenes-babidibu-records/
+          server-dir: /imagenes-babidibu-records/
+          dangerous-clean-slate: false
