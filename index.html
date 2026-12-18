@@ -37,7 +37,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=22">
 </head>
 <body>
 
@@ -491,7 +491,11 @@
               </div>
             </div>
             <div style="padding:16px 16px 12px;">
-              <p style="font-size:0.7rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--coral); margin:0 0 12px;">🎵 Música</p>
+              <button class="lanz-acc-music-btn" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')" aria-expanded="false">
+                <span>🎵 Música: Las Trillizas de Oro y el Libro Mágico</span>
+                <span class="lanz-acc-music-arrow">›</span>
+              </button>
+              <div class="lanz-acc-music-body">
               <div class="lanz-music-cards">
                 <!-- Card álbum -->
                 <div class="lanz-music-card">
@@ -537,6 +541,7 @@
                   </a>
                 </div>
               </div>
+              </div><!-- /lanz-acc-music-body -->
             </div>
           </div>
         <!-- TRILLIZAS-SYNC-END -->
