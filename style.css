@@ -2016,7 +2016,7 @@ section { position: relative; overflow: visible; }
 .lanz-song-list-desktop { display: none; }
 
 @media (min-width: 860px) {
-  .lanz-music-inner { flex-direction: row; align-items: flex-start; gap: 20px; }
+  .lanz-music-inner { flex-direction: row; align-items: flex-start; gap: 20px; max-width: 680px; }
   .lanz-music-album { flex: 0 0 180px; max-width: 180px; margin: 0; }
   .lanz-song-grid-mobile { display: none; }
   .lanz-song-list-desktop {
@@ -2032,7 +2032,7 @@ section { position: relative; overflow: visible; }
   .lanz-song-row-thumb { flex: 0 0 56px; width: 56px; height: 56px; border-radius: 8px; overflow: hidden; }
   .lanz-song-row-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .lanz-song-row-info { flex: 1; min-width: 0; }
-  .lanz-song-row-info .lanz-name { margin: 0 0 4px; font-size: 0.85rem; }
+  .lanz-song-row-info .lanz-name { margin: 0 0 4px; font-size: 0.95rem; }
   .lanz-song-row-cta { font-size: 0.65rem; font-weight: 800; letter-spacing: 0.06em; color: var(--verde); text-transform: uppercase; }
   .lanz-music-label { font-size: 0.65rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gris); margin: 0 0 6px; }
   .lanz-tracklist { display: flex; flex-direction: column; gap: 2px; margin-bottom: 4px; }
