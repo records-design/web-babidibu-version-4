@@ -2034,4 +2034,10 @@ section { position: relative; overflow: visible; }
   .lanz-song-row-info { flex: 1; min-width: 0; }
   .lanz-song-row-info .lanz-name { margin: 0 0 4px; font-size: 0.85rem; }
   .lanz-song-row-cta { font-size: 0.65rem; font-weight: 800; letter-spacing: 0.06em; color: var(--verde); text-transform: uppercase; }
+  .lanz-music-label { font-size: 0.65rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gris); margin: 0 0 6px; }
+  .lanz-tracklist { display: flex; flex-direction: column; gap: 2px; margin-bottom: 4px; }
+  .lanz-track-row { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 8px; text-decoration: none; color: var(--negro); transition: background 0.2s; }
+  .lanz-track-row:hover { background: rgba(255,255,255,0.8); }
+  .lanz-track-num { font-size: 0.75rem; font-weight: 700; color: var(--gris); width: 16px; text-align: right; flex-shrink: 0; }
+  .lanz-track-name { font-size: 0.82rem; font-weight: 600; }
 }
