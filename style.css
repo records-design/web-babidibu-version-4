@@ -2020,7 +2020,10 @@ section { position: relative; overflow: visible; }
   .lanz-music-album { flex: 0 0 180px; max-width: 180px; margin: 0; }
   .lanz-song-grid-mobile { display: none; }
   .lanz-song-list-desktop {
-    display: flex; flex-direction: column; gap: 8px; flex: 1;
+    display: flex; flex-direction: column; gap: 4px; flex: 1;
+  }
+  .lanz-tracklist-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 4px;
   }
   .lanz-song-row {
     display: flex; align-items: center; gap: 12px;
