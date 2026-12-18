@@ -11,12 +11,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Deploy por FTP
+      - name: Deploy archivos principales por FTP
+        run: |
+          curl -T index.html "ftp://${{ secrets.FTP_SERVER }}/" \
+            --user "${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}" \
+            --ftp-ssl --insecure
+          curl -T style.css "ftp://${{ secrets.FTP_SERVER }}/" \
+            --user "${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}" \
+            --ftp-ssl --insecure
+          curl -T sync-trillizas.js "ftp://${{ secrets.FTP_SERVER }}/" \
+            --user "${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}" \
+            --ftp-ssl --insecure
+
+      - name: Deploy carpeta imagenes por FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          server-dir: ./
-          log-level: verbose
-          dangerous-clean-slate: true
+          local-dir: ./imagenes-babidibu-records/
+          server-dir: /imagenes-babidibu-records/
+          dangerous-clean-slate: false
