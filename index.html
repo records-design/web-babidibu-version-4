@@ -37,7 +37,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=15">
+  <link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 
@@ -490,95 +490,39 @@
                 </div>
               </div>
             </div>
-            <div style="padding:16px 16px 4px;">
+            <div style="padding:16px 16px 12px;">
               <p style="font-size:0.7rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--coral); margin:0 0 12px;">🎵 Música</p>
-              <div class="lanz-music-inner">
-                <!-- Álbum -->
-                <div class="lanz-music-album">
+              <div class="lanz-music-cards">
+                <!-- Card álbum -->
+                <div class="lanz-music-card">
+                  <p class="lanz-music-card-label">Álbum</p>
                   <a href="https://ffm.to/libromagico1" target="_blank" rel="noopener">
-                    <img src="imagenes-babidibu-records/Volumen_1.png" alt="Volumen 1 — Las Trillizas de Oro y el Libro Mágico" loading="lazy" class="lanz-album-square-img">
+                    <img src="imagenes-babidibu-records/Volumen_1.png" alt="Volumen 1" loading="lazy" class="lanz-album-square-img">
                   </a>
-                  <div class="lanz-meta lanz-meta--album">
+                  <div class="lanz-meta" style="margin-top:10px;">
                     <span class="lanz-artist">Las Trillizas de Oro y el Libro Mágico</span>
                     <p class="lanz-name">Volumen 1</p>
-                    <a href="https://ffm.to/libromagico1" target="_blank" rel="noopener" class="lanz-album-btn">▶ Escuchar álbum</a>
+                    <a href="https://ffm.to/libromagico1" target="_blank" rel="noopener" class="lanz-album-btn" style="margin-top:8px;">▶ Escuchar álbum</a>
                   </div>
                 </div>
-                <!-- Canciones: grid en mobile -->
-                <div class="lanz-song-grid-mobile">
-                  <div class="lanz-grid">
-                    <div class="lanz-item">
-                      <a class="lanz-video-wrap lanz-thumb-link lanz-song-wrap" href="https://linktw.in/dchzqs" target="_blank" rel="noopener">
-                        <img src="imagenes-babidibu-records/imagenes/cancion%20navidad.jpg.jpeg" alt="Canción de Navidad" loading="lazy">
-                      </a>
-                      <div class="lanz-meta">
-                        <span class="lanz-artist">Las Trillizas de Oro</span>
-                        <p class="lanz-name">Canción de Navidad</p>
-                        <a href="https://linktw.in/dchzqs" target="_blank" rel="noopener" class="lanz-album-btn" style="margin-top:8px;">Escuchar</a>
-                      </div>
-                    </div>
-                    <div class="lanz-item">
-                      <a class="lanz-video-wrap lanz-thumb-link lanz-song-wrap" href="https://ffm.to/libromagico1" target="_blank" rel="noopener">
-                        <img src="imagenes-babidibu-records/imagenes/arte%20de%20tapa_ley%20de%20atraccion.png" alt="Ley de Atracción" loading="lazy">
-                      </a>
-                      <div class="lanz-meta">
-                        <span class="lanz-artist">Las Trillizas de Oro</span>
-                        <p class="lanz-name">Ley de Atracción</p>
-                        <a href="https://ffm.to/libromagico1" target="_blank" rel="noopener" class="lanz-album-btn" style="margin-top:8px;">Escuchar</a>
-                      </div>
-                    </div>
-                    <div class="lanz-item">
-                      <a class="lanz-video-wrap lanz-thumb-link lanz-song-wrap" href="https://linktw.in/ebbgmt" target="_blank" rel="noopener">
-                        <img src="imagenes-babidibu-records/imagenes/arte%20de%20tapa_%20si%20tu%20tienes%20muchas%20ganas.png" alt="Si tú tienes muchas ganas" loading="lazy">
-                      </a>
-                      <div class="lanz-meta">
-                        <span class="lanz-artist">Las Trillizas de Oro</span>
-                        <p class="lanz-name">Si tú tienes muchas ganas</p>
-                        <a href="https://linktw.in/ebbgmt" target="_blank" rel="noopener" class="lanz-album-btn" style="margin-top:8px;">Escuchar</a>
-                      </div>
-                    </div>
-                    <div class="lanz-item">
-                      <a class="lanz-video-wrap lanz-thumb-link lanz-song-wrap" href="https://open.spotify.com/album/3JcPzQChnpF3iY5eNVoQDc" target="_blank" rel="noopener">
-                        <img src="imagenes-babidibu-records/imagenes/arte%20de%20tapa_algoque%20me%20hace%20bien.jpeg" alt="Algo que me hace bien" loading="lazy">
-                      </a>
-                      <div class="lanz-meta">
-                        <span class="lanz-artist">Las Trillizas de Oro</span>
-                        <p class="lanz-name">Algo que me hace bien</p>
-                        <a href="https://open.spotify.com/album/3JcPzQChnpF3iY5eNVoQDc" target="_blank" rel="noopener" class="lanz-album-btn" style="margin-top:8px;">Escuchar</a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <!-- Canciones: lista en desktop -->
-                <div class="lanz-song-list-desktop">
-                  <p class="lanz-music-label">Singles</p>
+                <!-- Card singles -->
+                <div class="lanz-music-card">
+                  <p class="lanz-music-card-label">Singles</p>
                   <a class="lanz-song-row" href="https://linktw.in/dchzqs" target="_blank" rel="noopener">
                     <div class="lanz-song-row-thumb"><img src="imagenes-babidibu-records/imagenes/cancion%20navidad.jpg.jpeg" alt="Canción de Navidad" loading="lazy"></div>
-                    <div class="lanz-song-row-info">
-                      <p class="lanz-name">Canción de Navidad</p>
-                      <span class="lanz-song-row-cta">▶ Escuchar canción</span>
-                    </div>
+                    <div class="lanz-song-row-info"><p class="lanz-name">Canción de Navidad</p><span class="lanz-song-row-cta">▶ Escuchar canción</span></div>
                   </a>
                   <a class="lanz-song-row" href="https://ffm.to/libromagico1" target="_blank" rel="noopener">
                     <div class="lanz-song-row-thumb"><img src="imagenes-babidibu-records/imagenes/arte%20de%20tapa_ley%20de%20atraccion.png" alt="Ley de Atracción" loading="lazy"></div>
-                    <div class="lanz-song-row-info">
-                      <p class="lanz-name">Ley de Atracción</p>
-                      <span class="lanz-song-row-cta">▶ Escuchar canción</span>
-                    </div>
+                    <div class="lanz-song-row-info"><p class="lanz-name">Ley de Atracción</p><span class="lanz-song-row-cta">▶ Escuchar canción</span></div>
                   </a>
                   <a class="lanz-song-row" href="https://linktw.in/ebbgmt" target="_blank" rel="noopener">
                     <div class="lanz-song-row-thumb"><img src="imagenes-babidibu-records/imagenes/arte%20de%20tapa_%20si%20tu%20tienes%20muchas%20ganas.png" alt="Si tú tienes muchas ganas" loading="lazy"></div>
-                    <div class="lanz-song-row-info">
-                      <p class="lanz-name">Si tú tienes muchas ganas</p>
-                      <span class="lanz-song-row-cta">▶ Escuchar canción</span>
-                    </div>
+                    <div class="lanz-song-row-info"><p class="lanz-name">Si tú tienes muchas ganas</p><span class="lanz-song-row-cta">▶ Escuchar canción</span></div>
                   </a>
                   <a class="lanz-song-row" href="https://open.spotify.com/album/3JcPzQChnpF3iY5eNVoQDc" target="_blank" rel="noopener">
                     <div class="lanz-song-row-thumb"><img src="imagenes-babidibu-records/imagenes/arte%20de%20tapa_algoque%20me%20hace%20bien.jpeg" alt="Algo que me hace bien" loading="lazy"></div>
-                    <div class="lanz-song-row-info">
-                      <p class="lanz-name">Algo que me hace bien</p>
-                      <span class="lanz-song-row-cta">▶ Escuchar canción</span>
-                    </div>
+                    <div class="lanz-song-row-info"><p class="lanz-name">Algo que me hace bien</p><span class="lanz-song-row-cta">▶ Escuchar canción</span></div>
                   </a>
                 </div>
               </div>
